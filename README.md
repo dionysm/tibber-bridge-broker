@@ -102,3 +102,7 @@ those three values in the bridge web UI (or a factory reset), then remove the ad
 
 LED control lives in [marq24/ha-tibber-pulse-local](https://github.com/marq24/ha-tibber-pulse-local).
 This add-on only covers the offline case. Not affiliated with Tibber.
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE). Mosquitto itself is EPL-2.0 / BSD-3-Clause and is pulled as the official `eclipse-mosquitto` image at install time, not shipped here.
