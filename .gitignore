@@ -1,0 +1,5 @@
+certs/
+backups/
+*.key
+*.pem
+.DS_Store

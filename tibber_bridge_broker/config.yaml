@@ -1,0 +1,22 @@
+name: Tibber Bridge Broker
+version: "1.0.0"
+slug: tibber_bridge_broker
+description: >-
+  Minimal anonymous TLS MQTT broker so an offline Tibber Pulse IR bridge stays
+  "connected" and its LED can be controlled. Isolated from your main broker.
+url: https://github.com/dionysm/tibber-bridge-broker
+arch:
+  - aarch64
+  - amd64
+  - armv7
+  - armhf
+  - i386
+startup: services
+boot: auto
+init: false
+ports:
+  8885/tcp: 8885
+ports_description:
+  8885/tcp: Anonymous MQTTS only for the Tibber Pulse bridge
+map:
+  - share:rw
