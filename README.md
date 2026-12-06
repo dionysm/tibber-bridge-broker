@@ -77,6 +77,13 @@ New client connected from 192.168.1.50 ...
 
 Now change the color of the `Bridge LED` entity in Home Assistant — the LED follows.
 
+## Firmware support
+
+Tested with bridge firmware **`1545-f70d583a`**. The setup script reads the bridge
+firmware first and **refuses to run on `2062-...` or newer**: that firmware moved the
+console to a WebSocket and this tooling does not speak it yet. An offline bridge keeps
+its old firmware (no OTA), so this only matters if your bridge was online and updated.
+
 ## Troubleshooting
 
 | Log says | Fix |

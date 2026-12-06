@@ -27,6 +27,28 @@ cd "$(dirname "$0")/.."
 mkdir -p certs backups
 TS="$(date +%Y%m%d-%H%M%S)"
 
+echo "==> 0/3  Checking bridge reachability and firmware (${BRIDGE_IP})"
+set +e
+TEST_JSON=$(curl -sf -u "admin:${BRIDGE_PW}" "http://${BRIDGE_IP}/test.json")
+RC=$?
+set -e
+if [ "${RC}" -ne 0 ] || [ -z "${TEST_JSON}" ]; then
+  echo "    could not reach the bridge at ${BRIDGE_IP} (wrong IP or password?) - aborting"
+  exit 1
+fi
+FW=$(printf '%s' "${TEST_JSON}" | grep -a -o '"esp32_fw_v"[^,}]*' | grep -a -o '[0-9][0-9]*-[0-9a-f]*' | head -1)
+FWNUM=${FW%%-*}
+if [ -z "${FWNUM}" ]; then
+  echo "    WARNING: could not read firmware version from test.json - continuing anyway"
+elif [ "${FWNUM}" -ge 2062 ]; then
+  echo "    bridge firmware is ${FW} (>= 2062)."
+  echo "    That firmware moved the console to a WebSocket and is NOT supported by"
+  echo "    this script. Aborting - the bridge was not changed."
+  exit 1
+else
+  echo "    firmware ${FW} - supported (pre-2062)"
+fi
+
 echo "==> 1/3  Generating CA + server certificate (IP SAN ${HA_IP})"
 if [ ! -f certs/ca.pem ]; then
   openssl req -x509 -newkey rsa:2048 -nodes -days 3650 \
